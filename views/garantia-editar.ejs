@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Editar Garantía - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'garantias' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Editar Garantía</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-edit me-2"></i>Modificar Información de Garantía</h3>
+                    <form action="/garantias/editar/<%= garantia._id %>" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Cliente</label>
+                            <input type="text" name="clienteNombre" class="form-control"
+                                value="<%= garantia.clienteNombre %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código del Producto</label>
+                            <input type="text" name="codigoProducto" class="form-control"
+                                value="<%= garantia.codigoProducto %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Duración (Meses)</label>
+                            <input type="number" name="duracionMeses" class="form-control"
+                                value="<%= garantia.duracionMeses %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Estado</label>
+                            <select name="estado" class="form-select">
+                                <option value="Vigente" <%=garantia.estado==='Vigente' ? 'selected' : '' %>>Vigente
+                                </option>
+                                <option value="Vencida" <%=garantia.estado==='Vencida' ? 'selected' : '' %>>Vencida
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <a href="/garantias" class="btn btn-secondary me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning px-5">
+                                <i class="fas fa-save me-2"></i>Actualizar Garantía
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

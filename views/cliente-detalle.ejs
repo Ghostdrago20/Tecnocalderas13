@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Detalle de Cliente - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'clientes' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Detalle de Cliente</h1>
+
+                <div class="card-custom">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Nombre Completo</label>
+                            <p class="fs-5">
+                                <%= cliente.nombre %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">NIT / Cédula</label>
+                            <p class="fs-5">
+                                <%= cliente.nit %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Teléfono</label>
+                            <p class="fs-5">
+                                <%= cliente.telefono || 'No registrado' %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Dirección</label>
+                            <p class="fs-5">
+                                <%= cliente.direccion || 'No registrada' %>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <a href="/clientes" class="btn btn-secondary">Volver al Listado</a>
+                        <a href="/clientes/editar/<%= cliente._id %>" class="btn btn-warning px-4 ms-2">
+                            <i class="fas fa-edit me-2"></i>Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

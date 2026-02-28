@@ -1,0 +1,22 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <img src="/img/Logo_Tecnocalderas_debajo.png" alt="Logo Tecnocalderas" class="logo-img">
+    </div>
+    <div class="sidebar-menu">
+        <a href="/" class="<%= currentPage === 'dashboard' ? 'active' : '' %>">
+            <i class="fas fa-chart-pie"></i> Panel de Análisis
+        </a>
+        <a href="/clientes" class="<%= currentPage === 'clientes' ? 'active' : '' %>">
+            <i class="fas fa-user-tie"></i> Clientes
+        </a>
+        <a href="/repuestos" class="<%= currentPage === 'repuestos' ? 'active' : '' %>">
+            <i class="fas fa-boxes-stacked"></i> Repuestos
+        </a>
+        <a href="/servicios" class="<%= currentPage === 'servicios' ? 'active' : '' %>">
+            <i class="fas fa-screwdriver-wrench"></i> Servicios
+        </a>
+        <a href="/garantias" class="<%= currentPage === 'garantias' ? 'active' : '' %>">
+            <i class="fas fa-shield-alt"></i> Garantías
+        </a>
+    </div>
+</div>

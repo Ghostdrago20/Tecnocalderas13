@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Reportes Mensuales - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'reportes' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Generación de Reportes</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-file-invoice me-2"></i>Crear Nuevo Reporte</h3>
+                    <form action="/reportes/nuevo" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mes y Año</label>
+                            <input type="text" name="mes" class="form-control" placeholder="Ej: Enero 2026" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Técnico Encargado</label>
+                            <input type="text" name="tecnicoEncargado" class="form-control"
+                                placeholder="Nombre completo" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Servicios Realizados</label>
+                            <input type="number" name="serviciosRealizados" class="form-control" value="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Ingresos Estimados ($)</label>
+                            <input type="number" step="0.01" name="ingresosEstimados" class="form-control" value="0.00">
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <button type="submit" class="btn btn-primary px-5">
+                                <i class="fas fa-file-pdf me-2"></i>Generar Reporte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h3 class="mb-4"><i class="fas fa-history me-2"></i>Histórico de Reportes</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Mes</th>
+                                    <th>Servicios</th>
+                                    <th>Ingresos</th>
+                                    <th>Técnico</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (reportes && reportes.length> 0) { %>
+                                    <% reportes.forEach(reporte=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= reporte.mes %>
+                                            </td>
+                                            <td>
+                                                <%= reporte.serviciosRealizados %>
+                                            </td>
+                                            <td>$<%= reporte.ingresosEstimados.toFixed(2) %>
+                                            </td>
+                                            <td>
+                                                <%= reporte.tecnicoEncargado %>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="/reportes/ver/<%= reporte._id %>"
+                                                    class="btn btn-info btn-action" title="Ver Detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="/reportes/editar/<%= reporte._id %>"
+                                                    class="btn btn-warning btn-action" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="/reportes/eliminar/<%= reporte._id %>"
+                                                    class="btn btn-danger btn-action" title="Eliminar"
+                                                    onclick="return confirm('¿Está seguro de eliminar este reporte?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="5" class="text-center">No hay reportes generados.</td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

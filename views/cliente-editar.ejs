@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Editar Cliente - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'clientes' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Editar Cliente</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-user-edit me-2"></i>Modificar Información de Cliente</h3>
+                    <form action="/clientes/editar/<%= cliente._id %>" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" name="nombre" class="form-control" value="<%= cliente.nombre %>"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">NIT / Cédula</label>
+                            <input type="text" name="nit" class="form-control" value="<%= cliente.nit %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" name="telefono" class="form-control"
+                                value="<%= cliente.telefono || '' %>">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Dirección</label>
+                            <input type="text" name="direccion" class="form-control"
+                                value="<%= cliente.direccion || '' %>">
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <a href="/clientes" class="btn btn-secondary me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning px-5">
+                                <i class="fas fa-save me-2"></i>Actualizar Cliente
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

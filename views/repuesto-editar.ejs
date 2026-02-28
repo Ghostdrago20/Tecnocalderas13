@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Editar Repuesto - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'repuestos' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Editar Repuesto</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-edit me-2"></i>Modificar Información de Repuesto</h3>
+                    <form action="/repuestos/editar/<%= repuesto._id %>" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre de la Pieza</label>
+                            <input type="text" name="nombrePieza" class="form-control"
+                                value="<%= repuesto.nombrePieza %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código de Referencia</label>
+                            <input type="text" name="codigo" class="form-control" value="<%= repuesto.codigo %>"
+                                required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Cantidad (Stock)</label>
+                            <input type="number" name="stock" class="form-control" value="<%= repuesto.stock %>"
+                                required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Precio Unitario ($)</label>
+                            <input type="number" step="0.01" name="precio" class="form-control"
+                                value="<%= repuesto.precio %>" required>
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <a href="/repuestos" class="btn btn-secondary me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning px-5">
+                                <i class="fas fa-save me-2"></i>Actualizar Repuesto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Tecnocalderas 13 - Dashboard' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'dashboard' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Panel de Gestión y Análisis</h1>
+
+                <div class="container-fluid">
+                    <div class="row align-items-start g-4">
+
+                        <div class="col-md-8">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="stat-card">
+                                        <h3>Total Clientes</h3>
+                                        <p>
+                                            <%= stats.clientesTotales %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="stat-card">
+                                        <h3>Stock Repuestos</h3>
+                                        <p>
+                                            <%= stats.repuestosStock %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="stat-card">
+                                        <h3>Alertas Críticas</h3>
+                                        <p class="alert-value">
+                                            <%= stats.alertasInventario %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="stat-card">
+                                        <h3>Garantías Vigentes</h3>
+                                        <p>
+                                            <%= stats.garantiasActivas %>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="stat-card">
+                                        <h3>Reportes Listos</h3>
+                                        <p>
+                                            <%= stats.reportesGenerados %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="video-container">
+                                <video controls autoplay muted loop>
+                                    <source src="/video/Video.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <p class="text-muted text-center mt-3 small">
+                                <i class="fas fa-circle-play"></i> Terminal de Monitoreo Activo
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

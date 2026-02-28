@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Inventario de Repuestos - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'repuestos' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Inventario de Repuestos</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-plus-circle me-2"></i>Agregar Pieza al Inventario</h3>
+                    <form action="/repuestos/nuevo" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre de la Pieza</label>
+                            <input type="text" name="nombrePieza" class="form-control"
+                                placeholder="Ej: Válvula de seguridad" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código de Referencia</label>
+                            <input type="text" name="codigo" class="form-control" placeholder="Ej: TC-001" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Cantidad (Stock)</label>
+                            <input type="number" name="stock" class="form-control" placeholder="0" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Precio Unitario ($)</label>
+                            <input type="number" step="0.01" name="precio" class="form-control" placeholder="0.00"
+                                required>
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <button type="submit" class="btn btn-primary px-5">
+                                <i class="fas fa-save me-2"></i>Guardar Repuesto
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h3 class="mb-4"><i class="fas fa-boxes-stacked me-2"></i>Stock de Repuestos</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre de la Pieza</th>
+                                    <th>Stock</th>
+                                    <th>Precio Unitario</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (repuestos && repuestos.length> 0) { %>
+                                    <% repuestos.forEach(repuesto=> { %>
+                                        <tr>
+                                            <td><code><%= repuesto.codigo %></code></td>
+                                            <td>
+                                                <%= repuesto.nombrePieza %>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="badge <%= repuesto.stock < 5 ? 'bg-danger' : 'bg-success' %>">
+                                                    <%= repuesto.stock %>
+                                                </span>
+                                            </td>
+                                            <td>$<%= repuesto.precio.toFixed(2) %>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="/repuestos/ver/<%= repuesto._id %>"
+                                                    class="btn btn-info btn-action" title="Ver Detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="/repuestos/editar/<%= repuesto._id %>"
+                                                    class="btn btn-warning btn-action" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="/repuestos/eliminar/<%= repuesto._id %>"
+                                                    class="btn btn-danger btn-action" title="Eliminar"
+                                                    onclick="return confirm('¿Está seguro de eliminar este repuesto?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="5" class="text-center">No hay repuestos registrados.
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

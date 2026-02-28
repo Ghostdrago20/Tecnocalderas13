@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Detalle de Garantía - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'garantias' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Detalle de Garantía</h1>
+
+                <div class="card-custom">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Cliente</label>
+                            <p class="fs-5">
+                                <%= garantia.clienteNombre %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Código del Producto</label>
+                            <p class="fs-5"><code><%= garantia.codigoProducto %></code></p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Fecha de Emisión</label>
+                            <p class="fs-5">
+                                <%= new Date(garantia.fechaInicio).toLocaleDateString() %>
+                            </p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Duración</label>
+                            <p class="fs-5">
+                                <%= garantia.duracionMeses %> meses
+                            </p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Estado</label>
+                            <p class="fs-5">
+                                <span
+                                    class="badge <%= garantia.estado === 'Vigente' ? 'bg-success' : 'bg-secondary' %>">
+                                    <%= garantia.estado %>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <a href="/garantias" class="btn btn-secondary">Volver al Listado</a>
+                        <a href="/garantias/editar/<%= garantia._id %>" class="btn btn-warning px-4 ms-2">
+                            <i class="fas fa-edit me-2"></i>Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

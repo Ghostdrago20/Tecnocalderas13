@@ -1,0 +1,172 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= typeof title !== 'undefined' ? title : 'Tecnocalderas 13' %></title>
+
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root { 
+        --gris-oscuro: #2c3e50; 
+        --gris-medio: #1a252f; 
+        --acero: #7f8c8d;
+        --rojo-tecnico: #e74c3c;
+        --blanco-fondo: #f8f9fa;
+    }
+    
+    body { 
+        margin: 0; 
+        display: flex; 
+        min-height: 100vh; 
+        font-family: 'Segoe UI', sans-serif; 
+        background-color: var(--blanco-fondo); 
+    }
+    
+    /* Menú Lateral Estilizado */
+    .sidebar { 
+        width: 260px; 
+        height: 100vh; 
+        background: linear-gradient(180deg, var(--gris-oscuro) 0%, var(--gris-medio) 100%); 
+        color: white; 
+        position: fixed;
+        z-index: 1000;
+        box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-header { 
+        padding: 30px 20px; 
+        background: #ffffff; 
+        text-align: center; 
+        border-bottom: 4px solid var(--rojo-tecnico); 
+        margin-bottom: 10px;
+    }
+
+    .logo-img { 
+        width: 190px; 
+        height: auto; 
+        filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1)); 
+    }
+
+    .sidebar-menu { padding: 10px 0; }
+
+    .sidebar-menu a { 
+        display: flex;
+        align-items: center;
+        padding: 14px 25px; 
+        color: #bdc3c7; 
+        text-decoration: none; 
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 4px solid transparent;
+    }
+
+    .sidebar-menu a i {
+        margin-right: 15px;
+        font-size: 1.1rem;
+        width: 25px;
+        text-align: center;
+    }
+
+    .sidebar-menu a:hover { 
+        background: rgba(255, 255, 255, 0.08); 
+        color: #ffffff;
+        padding-left: 35px;
+        border-left: 4px solid var(--rojo-tecnico);
+    }
+
+    .sidebar-menu a.active {
+        background: rgba(231, 76, 60, 0.15);
+        color: #ffffff;
+        border-left: 4px solid var(--rojo-tecnico);
+    }
+
+    /* Contenido Principal */
+    .main { 
+        margin-left: 260px; 
+        padding: 40px 40px 0 40px; 
+        width: calc(100% - 260px); 
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .content-wrap { flex: 1; }
+
+    /* Footer */
+    .footer {
+        background: transparent;
+        color: var(--acero);
+        border-top: 1px solid #dee2e6;
+        width: 100%;
+    }
+
+    .pie_de_pagina_p {
+        margin: 0;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* Video y Tarjetas */
+    .video-container {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        background: #000;
+        border: 3px solid white;
+    }
+    
+    video { width: 100%; display: block; }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        border-top: 5px solid var(--gris-oscuro);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-5px); }
+
+    .stat-card h3 { color: var(--acero); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .stat-card p { font-size: 2.2rem; font-weight: bold; color: var(--gris-oscuro); margin: 0; }
+    .alert-value { color: var(--rojo-tecnico) !important; }
+
+    h1.title {
+        color: var(--gris-oscuro);
+        font-weight: 700;
+        margin-bottom: 35px;
+        border-left: 10px solid var(--acero);
+        padding-left: 20px;
+    }
+
+    /* Estilos para Tablas y Tarjetas Comunes */
+    .card-custom {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        border-top: 5px solid var(--gris-oscuro);
+        margin-bottom: 30px;
+    }
+
+    .table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+        background-color: var(--gris-oscuro);
+        color: white;
+    }
+
+    .btn-action {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+        margin: 0 2px;
+    }
+</style>

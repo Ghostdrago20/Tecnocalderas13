@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Gestión de Garantías - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'garantias' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Gestión de Garantías</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-shield-alt me-2"></i>Emitir Nueva Garantía</h3>
+                    <form action="/garantias/nuevo" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Cliente</label>
+                            <input type="text" name="clienteNombre" class="form-control" placeholder="Nombre completo"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Código del Producto</label>
+                            <input type="text" name="codigoProducto" class="form-control" placeholder="Ej: TC-9900"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Duración (Meses)</label>
+                            <input type="number" name="duracionMeses" class="form-control" value="12" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Estado</label>
+                            <select name="estado" class="form-select">
+                                <option value="Vigente">Vigente</option>
+                                <option value="Vencida">Vencida</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <button type="submit" class="btn btn-primary px-5">
+                                <i class="fas fa-save me-2"></i>Emitir Garantía
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h3 class="mb-4"><i class="fas fa-list me-2"></i>Registro de Garantías</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Producto</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Duración</th>
+                                    <th>Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (garantias && garantias.length> 0) { %>
+                                    <% garantias.forEach(garantia=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= garantia.clienteNombre %>
+                                            </td>
+                                            <td><code><%= garantia.codigoProducto %></code></td>
+                                            <td>
+                                                <%= new Date(garantia.fechaInicio).toLocaleDateString() %>
+                                            </td>
+                                            <td>
+                                                <%= garantia.duracionMeses %> meses
+                                            </td>
+                                            <td>
+                                                <span
+                                                    class="badge <%= garantia.estado === 'Vigente' ? 'bg-success' : 'bg-secondary' %>">
+                                                    <%= garantia.estado %>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="/garantias/ver/<%= garantia._id %>"
+                                                    class="btn btn-info btn-action" title="Ver Detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="/garantias/editar/<%= garantia._id %>"
+                                                    class="btn btn-warning btn-action" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="/garantias/eliminar/<%= garantia._id %>"
+                                                    class="btn btn-danger btn-action" title="Eliminar"
+                                                    onclick="return confirm('¿Está seguro de eliminar esta garantía?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="6" class="text-center">No hay garantías registradas.
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

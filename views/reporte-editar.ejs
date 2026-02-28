@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Editar Reporte - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'reportes' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Editar Reporte</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-edit me-2"></i>Modificar Información de Reporte</h3>
+                    <form action="/reportes/editar/<%= reporte._id %>" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Mes y Año</label>
+                            <input type="text" name="mes" class="form-control" value="<%= reporte.mes %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Técnico Encargado</label>
+                            <input type="text" name="tecnicoEncargado" class="form-control"
+                                value="<%= reporte.tecnicoEncargado %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Servicios Realizados</label>
+                            <input type="number" name="serviciosRealizados" class="form-control"
+                                value="<%= reporte.serviciosRealizados %>">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Ingresos Estimados ($)</label>
+                            <input type="number" step="0.01" name="ingresosEstimados" class="form-control"
+                                value="<%= reporte.ingresosEstimados %>">
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <a href="/reportes" class="btn btn-secondary me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning px-5">
+                                <i class="fas fa-save me-2"></i>Actualizar Reporte
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

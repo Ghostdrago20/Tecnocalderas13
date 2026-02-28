@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Gestión de Clientes - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'clientes' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Gestión de Clientes</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-user-plus me-2"></i>Registrar Nuevo Cliente</h3>
+                    <form action="/clientes/nuevo" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" name="nombre" class="form-control" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">NIT / Cédula</label>
+                            <input type="text" name="nit" class="form-control" placeholder="Ej: 1234567-8" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" name="telefono" class="form-control" placeholder="Ej: +58 412 1234567">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Dirección</label>
+                            <input type="text" name="direccion" class="form-control"
+                                placeholder="Ej: Av. Principal, Local 10">
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <button type="submit" class="btn btn-primary px-5">
+                                <i class="fas fa-save me-2"></i>Guardar Cliente
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h3 class="mb-4"><i class="fas fa-list me-2"></i>Listado de Clientes</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>NIT / Cédula</th>
+                                    <th>Teléfono</th>
+                                    <th>Dirección</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (clientes && clientes.length> 0) { %>
+                                    <% clientes.forEach(cliente=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= cliente.nombre %>
+                                            </td>
+                                            <td>
+                                                <%= cliente.nit %>
+                                            </td>
+                                            <td>
+                                                <%= cliente.telefono || 'N/A' %>
+                                            </td>
+                                            <td>
+                                                <%= cliente.direccion || 'N/A' %>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="/clientes/ver/<%= cliente._id %>"
+                                                    class="btn btn-info btn-action" title="Ver Detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="/clientes/editar/<%= cliente._id %>"
+                                                    class="btn btn-warning btn-action" title="Editar">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="/clientes/eliminar/<%= cliente._id %>"
+                                                    class="btn btn-danger btn-action" title="Eliminar"
+                                                    onclick="return confirm('¿Está seguro de eliminar este cliente?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="5" class="text-center">No hay clientes registrados.
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

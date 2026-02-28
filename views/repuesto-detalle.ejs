@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Detalle de Repuesto - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'repuestos' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Detalle de Repuesto</h1>
+
+                <div class="card-custom">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Nombre de la Pieza</label>
+                            <p class="fs-5">
+                                <%= repuesto.nombrePieza %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Código de Referencia</label>
+                            <p class="fs-5"><code><%= repuesto.codigo %></code></p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Stock Disponible</label>
+                            <p class="fs-5">
+                                <span class="badge <%= repuesto.stock < 5 ? 'bg-danger' : 'bg-success' %>">
+                                    <%= repuesto.stock %> unidades
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Precio Unitario</label>
+                            <p class="fs-5">$<%= repuesto.precio.toFixed(2) %>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <a href="/repuestos" class="btn btn-secondary">Volver al Inventario</a>
+                        <a href="/repuestos/editar/<%= repuesto._id %>" class="btn btn-warning px-4 ms-2">
+                            <i class="fas fa-edit me-2"></i>Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

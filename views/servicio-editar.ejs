@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Editar Servicio - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'servicios' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Editar Servicio</h1>
+
+                <div class="card-custom">
+                    <h3 class="mb-4"><i class="fas fa-edit me-2"></i>Modificar Información de Servicio</h3>
+                    <form action="/servicios/editar/<%= servicio._id %>" method="POST" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Cliente</label>
+                            <input type="text" name="cliente" class="form-control" value="<%= servicio.cliente %>"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tipo de Caldera</label>
+                            <input type="text" name="tipoCaldera" class="form-control"
+                                value="<%= servicio.tipoCaldera %>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Estado</label>
+                            <select name="estado" class="form-select">
+                                <option value="Pendiente" <%=servicio.estado==='Pendiente' ? 'selected' : '' %>
+                                    >Pendiente</option>
+                                <option value="En Proceso" <%=servicio.estado==='En Proceso' ? 'selected' : '' %>>En
+                                    Proceso</option>
+                                <option value="Completado" <%=servicio.estado==='Completado' ? 'selected' : '' %>
+                                    >Completado</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-4 text-end">
+                            <a href="/servicios" class="btn btn-secondary me-2">Cancelar</a>
+                            <button type="submit" class="btn btn-warning px-5">
+                                <i class="fas fa-save me-2"></i>Actualizar Servicio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('partials/head', { title: 'Detalle de Servicio - Tecnocalderas 13' }) %>
+</head>
+
+<body>
+
+    <%- include('partials/sidebar', { currentPage: 'servicios' }) %>
+
+        <div class="main">
+            <div class="content-wrap">
+                <h1 class="title">Detalle de Servicio</h1>
+
+                <div class="card-custom">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Cliente</label>
+                            <p class="fs-5">
+                                <%= servicio.cliente %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Tipo de Caldera</label>
+                            <p class="fs-5">
+                                <%= servicio.tipoCaldera %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Fecha de Registro</label>
+                            <p class="fs-5">
+                                <%= new Date(servicio.fecha).toLocaleDateString() %>
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small text-uppercase fw-bold">Estado Actual</label>
+                            <p class="fs-5">
+                                <span
+                                    class="badge <%= servicio.estado === 'Completado' ? 'bg-success' : (servicio.estado === 'En Proceso' ? 'bg-primary' : 'bg-warning') %>">
+                                    <%= servicio.estado %>
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <a href="/servicios" class="btn btn-secondary">Volver al Listado</a>
+                        <a href="/servicios/editar/<%= servicio._id %>" class="btn btn-warning px-4 ms-2">
+                            <i class="fas fa-edit me-2"></i>Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>
+        </div>
+
+</body>
+
+</html>
